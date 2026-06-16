@@ -6,7 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="a29f0d3f-9b65-4416-a5e8-8eb87531a6f4" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/TestHello.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/TestHello.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/dibimbing/core/BaseTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/dibimbing/core/BaseTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,6 +46,11 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="exercise-day36" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="MavenImportPreferences">
@@ -70,17 +75,23 @@
   "keyToString": {
     "Gradle.TestHello.executor": "Run",
     "Gradle.TestHello.testSample.executor": "Run",
+    "Gradle.XTest.executor": "Run",
     "Gradle.XTest.xTestMenu.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "exercise-day36",
+    "git-widget-placeholder": "exercise-day37",
     "kotlin-language-version-configured": "true",
     "onboarding.tips.debug.path": "/Users/reda/IdeaProjects/Java/automation-appium/src/main/java/org/example/Main.java",
     "settings.editor.selected.configurable": "reference.settings.project.maven.importing"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/test/resources/config" />
+    </key>
+  </component>
   <component name="RunManager" selected="Gradle.XTest.xTestMenu">
     <configuration name="TestHello" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
@@ -130,6 +141,30 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
+    <configuration name="XTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;dibimbing.tests.XTest&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
     <configuration name="XTest.xTestMenu" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -157,6 +192,7 @@
     <recent_temporary>
       <list>
         <item itemvalue="Gradle.XTest.xTestMenu" />
+        <item itemvalue="Gradle.XTest" />
         <item itemvalue="Gradle.TestHello" />
         <item itemvalue="Gradle.TestHello.testSample" />
       </list>
