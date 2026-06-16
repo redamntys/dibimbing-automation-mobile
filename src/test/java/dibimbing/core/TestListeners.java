@@ -1,0 +1,151 @@
+package dibimbing.core;
+
+import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+import org.testng.ITestContext;
+import org.testng.ITestListener;
+import org.testng.ITestResult;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import java.io.File;
+import java.io.IOException;
+import java.text.SimpleDateFormat;
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
+import com.aventstack.extentreports.reporter.ExtentSparkReporter;
+import com.aventstack.extentreports.reporter.configuration.Theme;
+import java.util.Date;
+
+public class TestListeners implements ITestListener {
+
+    private static final Logger logger = LogManager.getLogger(TestListeners.class);
+    private static ExtentReports extent;
+    private static final ThreadLocal<ExtentTest> extentTest = new ThreadLocal<>();
+    private static final String REPORT_DIR = System.getProperty("user.dir") + "/reports/";
+    private static final String SCREENSHOT_DIR = REPORT_DIR + "screenshots/";
+
+    @Override
+    public void onStart(ITestContext context) {
+        logger.info("========== Test Suite Started: {} ==========", context.getName());
+
+        String timestamp = new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss").format(new Date());
+        String reportPath = REPORT_DIR + "extent-report_" + timestamp + ".html";
+
+        ExtentSparkReporter sparkReporter = new ExtentSparkReporter(reportPath);
+        sparkReporter.config().setReportName("Report Automation Saucedemo Web Batch 4");
+        sparkReporter.config().setDocumentTitle("Automation Report Batch 4");
+        sparkReporter.config().setTheme(Theme.STANDARD);
+        sparkReporter.config().setEncoding("utf-8");
+        sparkReporter.config().setTimeStampFormat("EEEE, MMMM dd, yyyy, hh:mm a '('zzz')'");
+
+        extent = new ExtentReports();
+        extent.attachReporter(sparkReporter);
+        extent.setSystemInfo("OS", System.getProperty("os.name"));
+        extent.setSystemInfo("Java Version", System.getProperty("java.version"));
+        extent.setSystemInfo("User", System.getProperty("user.name"));
+        extent.setSystemInfo("Environment", System.getProperty("env", "staging"));
+
+        new File(SCREENSHOT_DIR).mkdirs();
+
+        logger.info("ExtentReports initialized. Report will be saved to: {}", reportPath);
+    }
+
+
+    @Override
+    public void onTestStart(ITestResult result) {
+        String testName = result.getMethod().getMethodName();
+        String testDescription = result.getMethod().getDescription();
+        logger.info("---------- Test Started: {} ----------", testName);
+        ExtentTest test = extent.createTest(testName, testDescription);
+        test.assignCategory(result.getMethod().getGroups());
+        extentTest.set(test);
+        extentTest.get().log(Status.INFO, "Test execution started");
+    }
+
+
+    @Override
+    public void onTestSuccess(ITestResult result) {
+        String testName = result.getMethod().getMethodName();
+        long duration = result.getEndMillis() - result.getStartMillis();
+        logger.info("Test PASSED: {} (Duration: {}ms)", testName, duration);
+        extentTest.get().log(Status.PASS, "Test executed successfully");
+        extentTest.get().log(Status.INFO, "Execution time: " + duration + "ms");
+    }
+
+
+    @Override
+    public void onTestFailure(ITestResult result) {
+        String testName = result.getMethod().getMethodName();
+        Throwable throwable = result.getThrowable();
+        logger.error("Test FAILED: {}", testName);
+        logger.error("Failure reason: {}", throwable != null ? throwable.getMessage() : "Unknown");
+        extentTest.get().log(Status.FAIL, "Test failed: " + (throwable != null ? throwable.getMessage() : "Unknown error"));
+        String screenshotPath = captureScreenshot(testName);
+        if (screenshotPath != null) {
+            try {
+                extentTest.get().addScreenCaptureFromPath(screenshotPath, "Screenshot on failure");
+                logger.info("Screenshot captured: {}", screenshotPath);
+            } catch (Exception e) {
+                logger.error("Failed to attach screenshot to report: {}", e.getMessage());
+            }
+        }
+
+        if (throwable != null) {
+            extentTest.get().log(Status.FAIL, throwable);
+        }
+    }
+
+    @Override
+    public void onTestSkipped(ITestResult result) {
+        String testName = result.getMethod().getMethodName();
+        Throwable throwable = result.getThrowable();
+        logger.warn("Test SKIPPED: {}", testName);
+        //ExtentTest test = extent.createTest(testName, result.getMethod().getDescription());
+        //extentTest.set(test);
+        extentTest.get().log(Status.SKIP, "Test skipped");
+        if (throwable != null) {
+            extentTest.get().log(Status.SKIP, "Skip reason: " + throwable.getMessage());
+        }
+    }
+
+    @Override
+    public void onFinish(ITestContext context) {
+        logger.info("========== Test Suite Finished: {} ==========", context.getName());
+        logger.info("Total tests: {}, Passed: {}, Failed: {}, Skipped: {}",
+                context.getAllTestMethods().length,
+                context.getPassedTests().size(),
+                context.getFailedTests().size(),
+                context.getSkippedTests().size());
+
+        if (extent != null) {
+            extent.flush();
+            logger.info("ExtentReports flushed successfully");
+        }
+    }
+
+    private String captureScreenshot(String testName) {
+        WebDriver driver = DriverManager.getDriver();
+        if (driver == null) {
+            logger.warn("WebDriver is null, cannot capture screenshot");
+            return null;
+        }
+
+        try {
+            String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+            String fileName = testName + "_" + timestamp + ".png";
+            String filePath = SCREENSHOT_DIR + fileName;
+            String relativePath = "screenshots/" + fileName;
+            File srcFile = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+            File destFile = new File(filePath);
+            FileUtils.copyFile(srcFile, destFile);
+            logger.info("Screenshot saved: {}", filePath);
+            return relativePath;
+        } catch (IOException e) {
+            logger.error("Failed to capture screenshot: {}", e.getMessage());
+            return null;
+        }
+    }
+}

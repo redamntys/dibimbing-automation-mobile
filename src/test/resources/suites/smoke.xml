@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SmokeTestSuite">
+    <listeners>
+        <listener class-name="dibimbing.core.TestListeners"/>
+    </listeners>
+
+    <test name="SelectedTests">
+        <classes>
+            <class name="dibimbing.tests.LoginTests"/>
+            <class name="dibimbing.tests.ProductsTests"/>
+        </classes>
+    </test>
+</suite>
